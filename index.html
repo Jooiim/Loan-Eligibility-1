@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loan Eligibility Checker</title>
+<style>
+    body {
+        background: linear-gradient(120deg, #6a11cb, #2575fc);
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+        width: 360px;
+        margin: 90px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    }
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #2575fc;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #1a5ed8;
+    }
+    .output {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Loan Eligibility</h2>
+
+    <input type="number" id="salary" placeholder="Monthly Salary">
+    <input type="number" id="loan" placeholder="Required Loan Amount">
+    <input type="number" id="years" placeholder="Years of Employment">
+    <input type="number" id="score" placeholder="Credit Score">
+
+    <button onclick="predict()">Check</button>
+
+    <div class="output" id="output"></div>
+</div>
+
+<script>
+function predict() {
+    let salary = salaryInput = document.getElementById("salary").value;
+    let loan = document.getElementById("loan").value;
+    let years = document.getElementById("years").value;
+    let score = document.getElementById("score").value;
+
+    if(salary >= 20000 && loan <= salary*20 && years >= 1 && score >= 600){
+        output.innerHTML = "✔ Loan Approved";
+        output.style.color = "green";
+    } else {
+        output.innerHTML = "✖ Loan Rejected";
+        output.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
